@@ -1,3 +1,10 @@
+/mob/living/silicon/pai/get_speech_origin()
+	var/obj/vehicle/sealed/mecha/golden_gardren_base/carrier = card?.loc
+	if(!istype(carrier) || carrier.pai_link?.pai != src || loc != card)
+		return ..()
+	var/datum/golden_gardren_pai/link = carrier.pai_link
+	return link.controlled && link.flags_for(link.controlled, src) ? link.controlled : carrier
+
 /datum/golden_gardren_pai
 	var/obj/item/pai_card/card
 	var/mob/living/silicon/pai/pai
@@ -202,8 +209,9 @@
 
 /datum/golden_gardren_pai/proc/on_say(datum/source, list/speech_args)
 	SIGNAL_HANDLER
-	if(!QDELETED(host))
-		host.display_speech_bubble(source, speech_args)
+	var/obj/vehicle/sealed/mecha/golden_gardren_base/speaker = pai.get_speech_origin()
+	if(istype(speaker) && !QDELETED(speaker))
+		speaker.display_speech_bubble(source, speech_args)
 
 /datum/golden_gardren_pai/proc/on_click(datum/source, atom/target, list/modifiers)
 	SIGNAL_HANDLER
