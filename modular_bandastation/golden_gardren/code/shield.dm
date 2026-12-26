@@ -111,7 +111,9 @@
 	SIGNAL_HANDLER
 	if(!active)
 		return
-	var/mutable_appearance/glow = mutable_appearance('icons/mob/effects/durand_shield.dmi', "shield")
+	// Only the front of Durand's directional shield contains the full animated grid.
+	var/static/icon/full_shield = icon('icons/mob/effects/durand_shield.dmi', "shield", SOUTH)
+	var/mutable_appearance/glow = mutable_appearance(full_shield)
 	if(overlay_scale != 1)
 		glow.transform = matrix().Scale(overlay_scale)
 	glow.pixel_w = overlay_offset_w
